@@ -112,13 +112,13 @@ p{line-height:1.8;font-size:15px}
   <h2>Dear, my favorite person</h2>
   <p class="small">Ada beberapa hal yang ingin aku sampaikan.</p>
   <div class="letter">
-   <p>Sayang, aku tahu akhir-akhir ini mungkin banyak hal yang bikin kamu lelah. Mungkin ada banyak hal yang kamu simpan sendiri, banyak pikiran yang nggak sempat kamu ceritakan, dan banyak perasaan yang bahkan sulit kamu jelaskan.</p>
-   <p>Maaf kalau aku belum selalu tahu bagaimana cara membuatmu merasa lebih baik.</p>
-   <p>Aku mungkin nggak bisa menghilangkan semua hal yang membuatmu sedih, tapi aku ingin kamu tahu kalau kamu nggak harus menghadapi semuanya sendirian.</p>
-   <p>Kamu nggak harus selalu kuat di depanku. Kamu boleh nangis, boleh mengeluh, boleh diam, dan boleh istirahat selama yang kamu butuhkan.</p>
-   <p>Aku nggak meminta kamu untuk selalu bahagia. Aku cuma berharap kamu nggak lupa menyayangi dirimu sendiri di tengah semua hal yang sedang kamu hadapi.</p>
-   <p>Kalau dunia terasa terlalu berat, istirahatlah sebentar, ya. Jangan terlalu keras sama diri sendiri.</p>
-   <p>Aku sayang kamu. More than these little flowers could ever say. ♡</p>
+   <p>Sayangg, aku tau mungkin akhir-akhir ini banyak yg bikin kamuu cape. Mungkin banyakk beban yang kamu pendem sendiri, banyak pikiran yang nggaa sempet kamu ceritain, dan banyak perasaan yang bahkan sulit kamu jelasinn.</p>
+   <p>Maaf kalo aku belum selalu tau dan selalu ngerti gimana cara buat kmuu merasa lebih baik. Maaf juga selama ini aku gapernah bener² ngertiin kamuu aku belum bisa kasi yg terbaik buat kamuu tapi aku selalu usahain itu sayangg.</p>
+   <p>Aku mungkin gabisa ngilangin semua hal yg bkin sedih, tapi aku mau kamu tau kalo kamu nggaa harus ngadepin semuanya sendiri.</p>
+   <p>Kamu nggaa harus selalu kuat di depan akuu. Kamu boleh nangis, boleh ngeluhh, boleh diemm, dan boleh istirahat selama apapun yg kmuu mau.</p>
+   <p>Aku nggaa minta kamu buat selalu bahagia karena aku tau pasti ada momen sedihnya. Aku cuma berharap kamu nggaa lupa menyayangi diri kmu sendiri di tengah semua hal yg kamu hadapi.</p>
+   <p>Kalo dunia terasa berat, istirahatt sebentar, yaa cantikk. Jangan terlalu keras sama diri sendiri.</p>
+   <p>Meskipun aku tau aku gapernah luput dari kesalahan tapi jauh dari lubuk hati yg paling dalam aku selaluu sayangg bangett smaa kamuuu. Semangatt selaluu cantikkuu semoga dengan inii mood kmuu bisa jadi sedikit lebih baik ehehee wopyuu sayangg accuu . ♡</p>
    <div class="sign">Love, your favorite boy ♡</div>
   </div>
   <button class="btn" onclick="go(4)">One more thing... ♡</button>
@@ -140,8 +140,8 @@ p{line-height:1.8;font-size:15px}
  </div>
 </section>
 
-<button id="musicBtn" class="btn secondary" style="position:fixed;right:14px;top:14px;z-index:10;padding:10px 14px;font-size:12px" onclick="toggleMusic()">♫ Music: Off</button>
-<audio id="music" loop>
+<button id="musicBtn" class="btn secondary" style="position:fixed;right:14px;top:14px;z-index:10;padding:10px 14px;font-size:12px" onclick="toggleMusic()">♫ Putar musik</button>
+<audio id="music" loop preload="none">
  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b7c0a3c.mp3?filename=romantic-piano-124967.mp3" type="audio/mpeg">
 </audio>
 <script>
@@ -182,8 +182,9 @@ for(let i=0;i<17;i++){
 let playing=false;
 async function toggleMusic(){
  const a=document.getElementById('music'),b=document.getElementById('musicBtn');
- if(!playing){try{await a.play();playing=true;b.textContent='♫ Music: On'}catch(e){b.textContent='♫ Tap again to play'}}
- else{a.pause();playing=false;b.textContent='♫ Music: Off'}
+ a.volume=0.32;
+ if(!playing){try{await a.play();playing=true;b.textContent='♫ Musik: Nyala'}catch(e){b.textContent='♫ Ketuk untuk memutar'}}
+ else{a.pause();playing=false;b.textContent='♫ Putar musik'}
 }
 function sharePage(){
  if(navigator.share){navigator.share({title:'A Little Bouquet For You',text:'Aku punya hadiah kecil buat kamu ♡',url:location.href})}
