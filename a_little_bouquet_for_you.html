@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8e8">
+<title>A Little Bouquet For You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+:root{--cream:#fffaf5;--pink:#f4dadd;--rose:#c97886;--deep:#86505e;--sage:#82947c;--ink:#654b4d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 30%),linear-gradient(145deg,#fff8f1,#f8e7e8 55%,#f4e8df);overflow-x:hidden}
+button{font:inherit}
+.page{min-height:100vh;display:none;align-items:center;justify-content:center;padding:28px 18px;position:relative}
+.page.active{display:flex;animation:fade .8s ease both}
+.wrap{width:min(100%,760px);text-align:center;position:relative;z-index:2}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#a77a7d}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.05;margin:14px 0;color:#895b65}
+h2{font-size:clamp(30px,7vw,48px);margin:8px 0 14px;color:#895b65}
+p{line-height:1.8;font-size:15px}
+.script{font-family:'Caveat',cursive;font-size:27px;color:#b56f7e}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:#b87582;color:white;box-shadow:0 8px 22px #b8758238;cursor:pointer;transition:.25s;margin:8px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px #b8758248}
+.btn.secondary{background:#fff8f4;color:#986875;border:1px solid #efd4d6;box-shadow:none}
+.small{font-size:12px;color:#a27e7d}
+.envelope{width:190px;height:132px;margin:32px auto 24px;position:relative;cursor:pointer;filter:drop-shadow(0 12px 14px #a66b6b22);transition:.3s}
+.envelope:hover{transform:translateY(-5px) rotate(-2deg)}
+.env-body{position:absolute;inset:0;background:#e8bfc3;border-radius:8px}
+.env-flap{position:absolute;left:0;top:0;width:0;height:0;border-left:95px solid transparent;border-right:95px solid transparent;border-top:78px solid #d99fa9;transform-origin:top;z-index:2}
+.env-heart{position:absolute;z-index:3;top:52px;left:78px;font-size:34px;color:#fff7ef}
+.bouquet-card{background:#fffaf5c9;border:1px solid #fff;border-radius:30px;padding:24px 16px 22px;box-shadow:0 20px 60px #956c6b18;backdrop-filter:blur(8px)}
+.bouquet{width:min(100%,440px);height:350px;margin:0 auto;position:relative}
+.stem{position:absolute;width:3px;height:190px;background:#82947c;bottom:80px;left:50%;transform-origin:bottom;border-radius:5px}
+.stem.s1{transform:rotate(-30deg)}.stem.s2{transform:rotate(-15deg)}.stem.s3{transform:rotate(0)}.stem.s4{transform:rotate(17deg)}.stem.s5{transform:rotate(31deg)}
+.leaf{position:absolute;width:48px;height:22px;background:#8da087;border-radius:100% 0 100% 0;bottom:145px;left:calc(50% - 8px);transform:rotate(-28deg)}
+.leaf.l2{transform:rotate(145deg);left:calc(50% - 40px);bottom:125px}
+.flower{position:absolute;left:50%;top:35px;width:88px;height:88px;transform:translateX(-50%);cursor:pointer;transition:.25s;filter:drop-shadow(0 5px 4px #b77b7b25)}
+.flower:hover{scale:1.08}
+.flower.f1{left:27%;top:75px;scale:.82}.flower.f2{left:40%;top:24px;scale:.92}.flower.f3{left:60%;top:18px;scale:1.03}.flower.f4{left:74%;top:76px;scale:.82}.flower.f5{left:50%;top:100px;scale:.72}
+.petal{position:absolute;width:30px;height:43px;left:29px;top:0;border-radius:50% 50% 45% 45%;background:linear-gradient(145deg,#f7cbd1,#d9879a);transform-origin:bottom center}
+.petal:nth-child(1){transform:rotate(0deg) translateY(-8px)}.petal:nth-child(2){transform:rotate(45deg) translateY(-8px)}.petal:nth-child(3){transform:rotate(90deg) translateY(-8px)}.petal:nth-child(4){transform:rotate(135deg) translateY(-8px)}.petal:nth-child(5){transform:rotate(180deg) translateY(-8px)}.petal:nth-child(6){transform:rotate(225deg) translateY(-8px)}.petal:nth-child(7){transform:rotate(270deg) translateY(-8px)}.petal:nth-child(8){transform:rotate(315deg) translateY(-8px)}
+.center{position:absolute;width:23px;height:23px;background:#e9bd78;border-radius:50%;left:32px;top:31px;border:3px solid #f8e4b5}
+.flower.tulip{width:74px;height:82px}
+.tulip .petal{width:34px;height:55px;left:20px;top:4px;border-radius:60% 60% 35% 35%;background:linear-gradient(140deg,#f7c6ce,#c96f83)}
+.tulip .petal:nth-child(1){transform:rotate(-35deg)}.tulip .petal:nth-child(2){transform:rotate(0deg) translateY(-7px)}.tulip .petal:nth-child(3){transform:rotate(35deg)}
+.tulip .center{display:none}
+.wrap-paper{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:285px;height:150px;background:linear-gradient(120deg,#f4dadd,#fff0e8 48%,#e9c4c9);clip-path:polygon(8% 0,92% 0,100% 100%,50% 76%,0 100%);border-radius:8px}
+.wrap-fold{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:285px;height:150px;background:#d99da8;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,50% 76%,0 100%);opacity:.55}
+.ribbon{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);width:48px;height:28px;border:5px solid #b87582;border-radius:50%;z-index:3}
+.ribbon:before,.ribbon:after{content:"";position:absolute;width:24px;height:25px;border:4px solid #b87582;top:-3px;border-radius:80% 10% 80% 10%}
+.ribbon:before{left:-22px;transform:rotate(-25deg)}.ribbon:after{right:-22px;transform:rotate(115deg)}
+.note{min-height:55px;margin:12px auto 0;padding:12px 16px;background:#fff6f3;border-radius:16px;color:#94616d;max-width:420px;font-family:'Caveat',cursive;font-size:23px}
+.letter{max-width:620px;margin:22px auto;background:#fffdf9;padding:clamp(22px,5vw,42px);border-radius:8px;box-shadow:0 15px 45px #956c6b18;text-align:left;position:relative}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #efdadd;pointer-events:none}
+.letter p{position:relative;font-size:14px;line-height:1.95}
+.letter .sign{font-family:'Caveat',cursive;font-size:26px;color:#b87582}
+.final-flower{font-size:60px;letter-spacing:8px;animation:bob 3s ease-in-out infinite}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal-fall{position:absolute;top:-30px;font-size:17px;opacity:.65;animation:fall linear infinite}
+.heart{position:fixed;bottom:-30px;z-index:4;pointer-events:none;animation:rise 5s linear forwards}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@media(max-width:480px){.page{padding:22px 14px}.bouquet{height:310px}.wrap-paper,.wrap-fold{width:250px;height:135px}.flower.f1{left:25%}.flower.f4{left:76%}.letter p{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<section class="page active" id="p1">
+ <div class="wrap">
+  <div class="eyebrow">a tiny gift, made with love</div>
+  <h1>Hey, beautiful<span style="color:#c77e8c">.</span></h1>
+  <p>Hari ini aku punya sesuatu kecil untuk kamu.<br>Semoga bisa bikin hatimu sedikit lebih hangat.</p>
+  <div class="envelope" onclick="go(2)" role="button" aria-label="Buka hadiah">
+   <div class="env-body"></div><div class="env-flap"></div><div class="env-heart">♡</div>
+  </div>
+  <div class="script">A little something just for you</div>
+  <button class="btn" onclick="go(2)">Open your gift ♡</button>
+  <div class="small">sent with all my love</div>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <div class="wrap">
+  <div class="eyebrow">for my favorite person</div>
+  <h2>A bouquet for you</h2>
+  <p class="small">Sentuh bunganya satu per satu. Ada pesan kecil di dalamnya.</p>
+  <div class="bouquet-card">
+   <div class="bouquet">
+    <div class="stem s1"></div><div class="stem s2"></div><div class="stem s3"></div><div class="stem s4"></div><div class="stem s5"></div>
+    <div class="leaf"></div><div class="leaf l2"></div>
+    <div class="flower f1" onclick="message(0)" aria-label="Bunga 1"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div>
+    <div class="flower tulip f2" onclick="message(1)" aria-label="Bunga 2"><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="flower f3" onclick="message(2)" aria-label="Bunga 3"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div>
+    <div class="flower tulip f4" onclick="message(3)" aria-label="Bunga 4"><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
+    <div class="flower f5" onclick="message(4)" aria-label="Bunga 5"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div>
+    <div class="wrap-paper"></div><div class="wrap-fold"></div><div class="ribbon"></div>
+   </div>
+   <div class="script">These flowers are for you, my love.</div>
+   <div class="note" id="note">Pilih salah satu bunga untuk membaca pesannya ♡</div>
+  </div>
+  <button class="btn" onclick="go(3)">There's a letter for you →</button>
+ </div>
+</section>
+
+<section class="page" id="p3">
+ <div class="wrap">
+  <div class="eyebrow">a letter from me to you</div>
+  <h2>Dear, my favorite person</h2>
+  <p class="small">Ada beberapa hal yang ingin aku sampaikan.</p>
+  <div class="letter">
+   <p>Sayang, aku tahu akhir-akhir ini mungkin banyak hal yang bikin kamu lelah. Mungkin ada banyak hal yang kamu simpan sendiri, banyak pikiran yang nggak sempat kamu ceritakan, dan banyak perasaan yang bahkan sulit kamu jelaskan.</p>
+   <p>Maaf kalau aku belum selalu tahu bagaimana cara membuatmu merasa lebih baik.</p>
+   <p>Aku mungkin nggak bisa menghilangkan semua hal yang membuatmu sedih, tapi aku ingin kamu tahu kalau kamu nggak harus menghadapi semuanya sendirian.</p>
+   <p>Kamu nggak harus selalu kuat di depanku. Kamu boleh nangis, boleh mengeluh, boleh diam, dan boleh istirahat selama yang kamu butuhkan.</p>
+   <p>Aku nggak meminta kamu untuk selalu bahagia. Aku cuma berharap kamu nggak lupa menyayangi dirimu sendiri di tengah semua hal yang sedang kamu hadapi.</p>
+   <p>Kalau dunia terasa terlalu berat, istirahatlah sebentar, ya. Jangan terlalu keras sama diri sendiri.</p>
+   <p>Aku sayang kamu. More than these little flowers could ever say. ♡</p>
+   <div class="sign">Love, your favorite boy ♡</div>
+  </div>
+  <button class="btn" onclick="go(4)">One more thing... ♡</button>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="wrap">
+  <div class="eyebrow">one last little surprise</div>
+  <div class="final-flower">🌷 🌸 🌷</div>
+  <h1 style="font-size:clamp(38px,8vw,66px)">For you,<br>always.</h1>
+  <p>If I could, I'd bring you a thousand flowers.<br>But for now, here's a little garden made with all my love.</p>
+  <p>Semoga besok terasa lebih ringan untukmu.<br>Semoga kamu menemukan alasan kecil untuk tersenyum.</p>
+  <div class="script">I hope tomorrow treats you more gently.</div>
+  <h2 style="font-size:34px;margin-top:20px">I LOVE YOU ♡</h2>
+  <button class="btn" onclick="go(1)">Read again ↻</button>
+  <button class="btn secondary" onclick="sharePage()">Share this little gift</button>
+  <div class="small">Made with love, just for you.</div>
+ </div>
+</section>
+
+<button id="musicBtn" class="btn secondary" style="position:fixed;right:14px;top:14px;z-index:10;padding:10px 14px;font-size:12px" onclick="toggleMusic()">♫ Music: Off</button>
+<audio id="music" loop>
+ <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b7c0a3c.mp3?filename=romantic-piano-124967.mp3" type="audio/mpeg">
+</audio>
+<script>
+const messages=[
+ "You deserve to feel loved, especially on the difficult days. ♡",
+ "Please don't be too hard on yourself. You're trying, and that matters.",
+ "It's okay to rest. You don't have to figure everything out today.",
+ "I'm proud of you, even for the little things you think nobody notices.",
+ "No matter how quiet your day gets, you are loved. Always. ♡"
+];
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===4) hearts();
+}
+function message(i){
+ const el=document.getElementById('note');
+ el.style.opacity=0;
+ setTimeout(()=>{el.textContent=messages[i];el.style.opacity=1},180);
+ hearts(3);
+}
+function hearts(count=12){
+ for(let i=0;i<count;i++){
+  const h=document.createElement('div');h.className='heart';h.textContent=Math.random()>.5?'♡':'✿';
+  h.style.left=Math.random()*100+'vw';h.style.color=['#c77e8c','#e5aab4','#b78a91'][i%3];
+  h.style.fontSize=(14+Math.random()*18)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),6500);
+ }
+}
+const petalBox=document.getElementById('petals');
+for(let i=0;i<17;i++){
+ const p=document.createElement('span');p.className='petal-fall';p.textContent=['✿','❀','♡'][i%3];
+ p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*12)+'s';
+ p.style.animationDelay=(-Math.random()*18)+'s';p.style.fontSize=(10+Math.random()*12)+'px';
+ p.style.color=['#d995a1','#c88c92','#b6a78d'][i%3];petalBox.appendChild(p);
+}
+let playing=false;
+async function toggleMusic(){
+ const a=document.getElementById('music'),b=document.getElementById('musicBtn');
+ if(!playing){try{await a.play();playing=true;b.textContent='♫ Music: On'}catch(e){b.textContent='♫ Tap again to play'}}
+ else{a.pause();playing=false;b.textContent='♫ Music: Off'}
+}
+function sharePage(){
+ if(navigator.share){navigator.share({title:'A Little Bouquet For You',text:'Aku punya hadiah kecil buat kamu ♡',url:location.href})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('Link berhasil disalin!'))}
+ else{alert('Salin alamat website dari browser untuk membagikannya ya.')}
+}
+</script>
+</body>
+</html>
